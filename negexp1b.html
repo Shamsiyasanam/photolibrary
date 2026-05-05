@@ -1,9 +1,321 @@
 <html>
     <head>
+       <meta charset="utf-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1">
+       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet">
+       <style>
+             .main {
+            display: flex;
+            flex-direction: row;
+            text-align: center;
+            position: sticky;
+            top: 0;
 
+           }
+           .main1 {
+            display: flex;
+            flex-direction: column;
+            height: 90px;
+
+           }
+           
+       </style>
+      
     </head>
     <body>
-        <h1>Then who am I???</h1>
-        <h1>U cheat !!!!!</h1>
-    </body>
+        
+
+        <div class="main">
+           <div style="width: 150px; height: 90px;">
+            <img src="heart image.PNG" style="width: 150px; height:90px;" />
+           </div>
+           <div  class= main1 style="width: 1350px;">
+             <div>
+               <input type="text" placeholder="Search for the place" style=  "width:1150px;height: 40px; " id="searchinput" />
+               <button class="btn btn-light" onclick="showProducts()" style="width:50px;height:40px;">
+                  <img src="search.PNG" style="width:30px;height:30px;" />
+               </button>
+             </div> 
+             <div style="background-color:red;  height: 50px; font-size:xx-large; color:white ;">HAPPY VALENTINES DAY</div>
+           </div>
+           <div style="width: 150px; height: 90px; ">
+             <img src="heart image.PNG" style="width: 150px; height:90px;" />
+           </div>
+        </div>
+        <div></div>
+        <h3 style="margin-left: 5px;color:brown;margin-top: 60px;"> </h3>
+  <div class="row">
+    <button class="btn btn-dark  " style="width:100px;margin-right: 5px;margin-left: 15px;" id="biriyaniId"
+      onclick="showBiriyani()">Marriage
+    </button>
+    <button class="btn btn-dark  " style="width:130px;margin-right: 5px;" id="honeymoonId" onclick="showHoneymoon()">
+      Honeymoon
+    </button>
+    <button class="btn btn-dark  " style="width:100px;margin-right: 5px;" id="dubaiId" onclick="showdubai()" >
+      Dubai
+    </button>
+    <button class="btn btn-dark   " style="width:100px;" id="munnarId" onclick="showwayanad()">
+      Wayanad
+    </button>
+  </div>
+  
+  </div>
+  <div style="margin-left: 5px;color:brown;margin-top: 10px;">
+    yearFrom:<input type="text" id="priceFrom" style="width:100px;" /> yearTo:<input type="text" id="priceTo"
+      style="width:100px;" />
+    <button class="btn btn-dark" onclick="showProductsByPrice()">Go</button>
+  </div>
+  
+  <h3 style="margin-left: 5px;color:brown;margin-top: 60px;"> </h3>
+  <div class=" row container" d-flex flex-wrap id="productscontainer">
+
+
+
+  </div>
+  <script>
+     function createproductcard(p) {
+      return '<div class="card bgclr" style="width: 18rem;">\
+                <img style="width:260px;height:210px;padding-left:60px;padding-top:10px;" src="'+ p.image + '" alt="..."> \
+                <div class="card-body"> \
+                  <h5 class="card-title">'+ p.title + '</h5> \
+                  \<p class="card-text">'+ p.year + '</p>\
+                 </div>\
+                 </div>'
+    }
+
+
+    var products = [{
+
+      title: 'Marriage night pic',
+      image: "IMG_5377.jpeg",
+      year: 2020,
+      
+    },{
+
+      title: 'Marriage day single pic',
+      image: "IMG_5378.jpeg",
+      year: 2020,
+      
+    },{
+
+      title: 'Marriage day single full',
+      image: "IMG_5380.jpeg",
+      year: 2020,
+      
+    },{
+
+      title: 'Marriage couple photo',
+      image: "IMG_5379.jpeg",
+      year: 2020,
+      
+    },{
+
+      title: 'Honeymoon pic 1',
+      image: "IMG_5372.jpeg",
+      year: 2021,
+      
+    },{
+
+      title: 'Honeymoon pic 2',
+      image: "IMG_5373.jpeg",
+      year: 2021,
+      
+    },{
+
+      title: 'Honeymoon pic 3',
+      image: "IMG_5374.jpeg",
+      year: 2021,
+      
+    },{
+
+      title: 'Dubai pic park',
+      image: "IMG_5375.jpeg",
+      year: 2023,
+      
+    },{
+
+      title: 'Dubai pic mall',
+      image: "IMG_5381.jpeg",
+      year: 2023,
+      
+    },
+    
+    {
+
+      title: 'Dubai black dress pic',
+      image: "IMG_5376.jpeg",
+      year: 2023,
+      
+    }
+    ,
+    {
+
+      title: 'Dubai desert safari',
+      image: "IMG_2701.jpg",
+      year: 2025,
+      
+    },
+    {
+
+      title: 'Wayanad tea plantation',
+      image: "IMG_3387.jpg",
+      year: 2025,
+      
+    }
+
+
+    ];
+
+    var biriyanitest = '';
+
+    function filterbybiriyani(prod) {
+    
+      if  (prod.title != undefined) {
+        var title=prod.title.toLowerCase().trim();
+        var searchstring=biriyanitest.toLowerCase().trim();
+        console.log(title,searchstring,title.indexOf(searchstring));
+        if (title.indexOf(searchstring) > -1)
+         {  console.log(biriyanitest,prod)
+          return true;
+        }
+
+      } return false;
+     
+    }
+
+   
+
+    function showBiriyani() {
+
+      biriyanitest = document.getElementById("biriyaniId").innerHTML;
+      console.log("marriage:", biriyanitest, products);
+      var filteredproducts = products.filter(filterbybiriyani);
+      console.log("filteredproducts", filteredproducts);
+      var prodcarddivs = "";
+
+      function processProd(prod) {
+        var prodcarddiv = createproductcard(prod);
+        prodcarddivs = prodcarddivs + prodcarddiv;
+      }
+      filteredproducts.map(processProd);
+      document.getElementById("productscontainer").innerHTML = prodcarddivs
+    }
+
+    
+
+    
+    function showHoneymoon() {
+
+      biriyanitest = document.getElementById("honeymoonId").innerHTML;
+      console.log("honeymoon:", biriyanitest, products);
+      var filteredproducts = products.filter(filterbybiriyani);
+      console.log("filteredproducts", filteredproducts);
+      var prodcarddivs = "";
+
+      function processProd(prod) {
+        var prodcarddiv = createproductcard(prod);
+        prodcarddivs = prodcarddivs + prodcarddiv;
+      }
+      filteredproducts.map(processProd);
+      document.getElementById("productscontainer").innerHTML = prodcarddivs
+    }
+    
+    function showdubai() {
+
+      biriyanitest = document.getElementById("dubaiId").innerHTML;
+      console.log("dubai:", biriyanitest, products);
+      var filteredproducts = products.filter(filterbybiriyani);
+      console.log("filteredproducts", filteredproducts);
+      var prodcarddivs = "";
+
+      function processProd(prod) {
+        var prodcarddiv = createproductcard(prod);
+        prodcarddivs = prodcarddivs + prodcarddiv;
+      }
+      filteredproducts.map(processProd);
+      document.getElementById("productscontainer").innerHTML = prodcarddivs
+    }
+    
+    function showwayanad() {
+
+      biriyanitest = document.getElementById("munnarId").innerHTML;
+      console.log("wayanad:", biriyanitest, products);
+      var filteredproducts = products.filter(filterbybiriyani);
+      console.log("filteredproducts", filteredproducts);
+      var prodcarddivs = "";
+
+      function processProd(prod) {
+        var prodcarddiv = createproductcard(prod);
+        prodcarddivs = prodcarddivs + prodcarddiv;
+      }
+      filteredproducts.map(processProd);
+      document.getElementById("productscontainer").innerHTML = prodcarddivs
+    }
+
+
+    function filterbysearchtext(prod) {
+
+      if (prod.title != undefined) {
+        if (prod.title.toLowerCase().indexOf(searchtext.toLowerCase()) > -1) {
+          return true;
+        }
+
+      } return false;
+
+    }
+    var pFrom = 0;
+    var pTo = 0;
+    function filterByPriceRange(p) {
+      if (p.year != undefined) {
+        if (p.year >= pFrom && p.year <= pTo) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function showProductsByPrice() {
+      var priceFrom = document.getElementById("priceFrom").value;
+      var priceTo = document.getElementById("priceTo").value;
+      pFrom = Number(priceFrom);
+      pTo = Number(priceTo);
+      var filteredproducts = products.filter(filterByPriceRange);
+      prodcarddivs = '';
+      function processProd(prod) {
+        var prodcarddiv = createproductcard(prod);
+        prodcarddivs = prodcarddivs + prodcarddiv;
+      }
+      filteredproducts.map(processProd);
+      document.getElementById("productscontainer").innerHTML = prodcarddivs;
+    }
+
+
+    function showProducts() {
+
+      searchtext = document.getElementById("searchinput").value;
+      var filteredproducts = products.filter(filterbysearchtext);
+      console.log("filteredproducts", filteredproducts);
+
+      var prodcarddivs = "";
+
+      function processProd(prod) {
+        var prodcarddiv = createproductcard(prod);
+        prodcarddivs = prodcarddivs + prodcarddiv;
+      }
+
+
+      filteredproducts.map(processProd);
+
+
+      document.getElementById("productscontainer").innerHTML = prodcarddivs
+
+    }
+
+    showProducts();
+
+
+  </script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+ 
 </html>
